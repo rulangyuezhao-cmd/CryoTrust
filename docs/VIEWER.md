@@ -165,11 +165,11 @@ Images and labels adapted from [Berger and Darrow, Dataset 3 v1](https://zenodo.
 
 The test suite skips the released dataset and generates a small 16-bit TIFF, four masks and a fresh ranking in a temporary directory.
 
-Use a separate environment to reproduce the checks from the repository root. The browser test starts its own local server on an available port and closes it afterward.
+Use Python 3.11 in a separate environment to reproduce the [GitHub Actions checks](../.github/workflows/checks.yml) from the repository root. See the [test guide](../tests/README.md) to run a single suite. The browser test starts its own local server on an available port and closes it afterward.
 
 ```sh
 python3.11 -m venv .venv-ci
-.venv-ci/bin/python -m pip install -r requirements-ci.txt
+.venv-ci/bin/python -m pip install -r requirements-ci.txt -r requirements-selector.txt
 .venv-ci/bin/python -m unittest discover -v
 .venv-ci/bin/python -m playwright install --only-shell chromium
 .venv-ci/bin/python -m unittest -v tests.viewer_smoke

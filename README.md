@@ -2,9 +2,11 @@
 
 **Which segmentation mask should a microscopist inspect first?**
 
-[Watch the two-minute demo](https://rulangyuezhao-cmd.github.io/sem-gallery/cryotrust/) · [Read the report](https://rulangyuezhao-cmd.github.io/sem-gallery/cryotrust/CryoTrust.pdf) · [Explore the image gallery](https://rulangyuezhao-cmd.github.io/sem-gallery/gallery/) · [Browse the guides](docs/README.md)
+[Watch the two-minute demo](https://rulangyuezhao-cmd.github.io/sem-gallery/cryotrust/) · [Read the report](https://rulangyuezhao-cmd.github.io/sem-gallery/cryotrust/CryoTrust.pdf) · [Explore the image gallery](https://rulangyuezhao-cmd.github.io/sem-gallery/gallery/) · [Interactive results](https://rulangyuezhao-cmd.github.io/sem-gallery/gallery/results.html)
 
 CryoTrust ranks existing masks for 2D cryo-FIB scanning electron microscope images. We built it for **Microscopy Hackathon 3, Challenge 1.8**. A reviewer can compare masks against the raw image, inspect a disputed boundary, and see how much a close second choice changes the interpretation.
+
+[Results](#results-on-169-images) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Repository guide](#repository-guide) · [Documentation](docs/README.md) · [Tests](tests/README.md)
 
 ![Frame 0012, masks A through D from left to right. The red crack is continuous in C and broken in D.](experiments/top_two/frame-0012.png)
 
@@ -46,7 +48,7 @@ python -m pip install -r requirements.txt -r requirements-selector.txt
 python -m unittest discover
 ```
 
-In Windows PowerShell, use `.\.venv\Scripts\Activate.ps1` for the activation step. [Browser test instructions](docs/VIEWER.md#run-the-pull-request-checks-locally)
+In Windows PowerShell, use `.\.venv\Scripts\Activate.ps1` for the activation step. [Run individual tests or check the viewer in Chromium](tests/README.md)
 
 ### Explore the images
 
@@ -67,8 +69,9 @@ Open the [local viewer](http://127.0.0.1:8765/) and choose **Guided demo**. The 
 | [demo.py](demo.py) · [viewer/](viewer/) | Run the interactive image comparison and independent review |
 | [rank.py](rank.py) · [research_ranking.py](research_ranking.py) | Inspect the fixed baseline and additional scoring methods |
 | [evaluation_report.py](evaluation_report.py) | Build the offline dashboard from frozen scores |
-| [experiments/](experiments/) | Explore feature removal and the runner-up correction |
-| [docs/](docs/README.md) · [tests/](tests/) | Follow the guides and inspect the regression tests |
+| [experiments/](experiments/README.md) | Explore feature removal and the runner-up correction |
+| [docs/](docs/README.md) | Find the architecture, model card, viewer instructions and evaluation guides |
+| [tests/](tests/README.md) · [GitHub Actions](.github/workflows/checks.yml) | Check ranking, data splits, exports and browser interactions |
 
 ## Team and sources
 

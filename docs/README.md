@@ -12,6 +12,7 @@
 | Review raw images before seeing the scores | [Independent review](INDEPENDENT.md) | [Review interface](../viewer/independent.js) |
 | Reproduce grouped validation | [Evaluation](EVALUATION.md#replay-using-the-source-package) | [Fold replay](../selector_validation.py) · [Reference counts](../source_benchmark.json) |
 | Add another ranking method | [Integration guide](INTEGRATION.md) | [Scoring rules](../research_ranking.py) |
+| Check a change without downloading Dataset 3 | [Test guide](../tests/README.md) | [GitHub Actions workflow](../.github/workflows/checks.yml) |
 
 ## What to look for in the viewer
 
