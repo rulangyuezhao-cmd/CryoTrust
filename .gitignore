@@ -1,0 +1,27 @@
+# Local datasets, private reference labels and evaluation exports
+/dataset3/
+/data/
+/outputs/
+/private/
+key.csv
+mask_index.csv
+case_iou.csv
+*.tif
+*.tiff
+*.npy
+*.npz
+*.joblib
+*.zip
+/experiments/feature_importance/top126.png
+
+# Python and local configuration
+.venv*/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env*
+*.key
+*.pem

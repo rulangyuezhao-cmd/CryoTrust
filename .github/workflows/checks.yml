@@ -1,0 +1,35 @@
+name: CryoTrust checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+            requirements-selector.txt
+      - name: Install test and selector dependencies
+        run: python -m pip install -r requirements-ci.txt -r requirements-selector.txt
+      - name: Test ranking, evaluation and packaging
+        run: python -m unittest discover -v
+      - name: Install headless Chromium
+        run: python -m playwright install --with-deps --only-shell chromium
+      - name: Test the viewer and offline dashboard
+        run: python -m unittest -v tests.viewer_smoke
