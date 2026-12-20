@@ -165,7 +165,7 @@ Images and labels adapted from [Berger and Darrow, Dataset 3 v1](https://zenodo.
 
 The test suite skips the released dataset and generates a small 16-bit TIFF, four masks and a fresh ranking in a temporary directory.
 
-Use Python 3.11 in a separate environment to reproduce the [GitHub Actions checks](../.github/workflows/checks.yml) from the repository root. See the [test guide](../tests/README.md) to run a single suite. The browser test starts its own local server on an available port and closes it afterward.
+Run these checks from a full [source checkout](https://github.com/rulangyuezhao-cmd/CryoTrust) using Python 3.11. The portable viewer ZIP omits the test suites. See the [test guide](https://github.com/rulangyuezhao-cmd/CryoTrust/blob/main/tests/README.md) to run a single suite. The browser test starts its own local server on an available port and closes it afterward.
 
 ```sh
 python3.11 -m venv .venv-ci
